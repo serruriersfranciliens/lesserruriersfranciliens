@@ -1,0 +1,12 @@
+node_modules/
+dist/
+# Project notes: their own private repository (see README).
+build_docs/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+*.tsbuildinfo
+dist-server/
+.astro/
