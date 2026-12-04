@@ -17,7 +17,7 @@ import { euros, quotePrices, quotePricesNote, withVat } from '@/content/pricing'
           <strong class="block font-heading text-6xl leading-none text-brand-ink">
             {euros(p.ht)} €<span class="ml-1.5 text-xl">HT</span>
           </strong>
-          <span class="mt-2 block text-sm text-muted-foreground">
+          <span class="mt-2 block text-xs whitespace-nowrap text-muted-foreground">
             soit {euros(withVat(p.ht))} € TTC (TVA 10 %)
           </span>
         </div>
