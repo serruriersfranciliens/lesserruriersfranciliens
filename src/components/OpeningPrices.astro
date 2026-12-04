@@ -11,7 +11,7 @@ const { heading: Heading = 'h3', titleClass = 'text-[1.75rem]' } = Astro.props;
       <li
         class="flex flex-col rounded-b-lg border-t-4 border-brand bg-card p-6 shadow-sm md:row-span-3 md:grid md:grid-rows-subgrid"
       >
-        <Heading class={`mb-2 ${titleClass}`}>{p.title}</Heading>
+        <Heading class={`heading-card mb-2 ${titleClass}`}>{p.title}</Heading>
         <p class="mb-5 text-sm text-muted-foreground">{p.text}</p>
         <div class="mt-auto">
           <strong class="block font-heading text-6xl leading-none text-brand-ink">

@@ -152,6 +152,11 @@
   padding-inline: 1.25rem;
 }
 
+/* Card titles that must look like h3 while staying h4 in the outline. */
+@utility heading-card {
+  @apply font-heading leading-none font-semibold tracking-[0.01em] uppercase;
+}
+
 /* ---------- Animations ---------- */
 
 @theme {
