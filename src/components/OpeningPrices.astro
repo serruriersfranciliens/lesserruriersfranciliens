@@ -17,8 +17,8 @@ const { heading: Heading = 'h3', titleClass = 'text-[1.75rem]' } = Astro.props;
           <strong class="block font-heading text-6xl leading-none text-brand-ink">
             {p.price} €<span class="ml-1.5 text-xl">TTC</span>
           </strong>
-          <span class="mt-2 block text-sm text-muted-foreground">
-            Tarif particulier. Professionnels : {p.price} € HT.
+          <span class="mt-2 block text-xs whitespace-nowrap text-muted-foreground">
+            Professionnels : {p.price} € HT
           </span>
         </div>
       </li>
