@@ -21,3 +21,52 @@ export const openingPrices = [
 
 export const openingPricesNote =
   'Prix fixes, déplacement et main-d’œuvre inclus. Montants TTC pour les particuliers ; pour les professionnels, mêmes montants HT. Pièces éventuelles en supplément, sur devis gratuit et validé avant intervention.';
+
+// Rates for the interventions quoted on estimate (travel, labour, multipoint locks).
+// Amounts are HT; the TTC is shown at the 10 % VAT rate of housing works.
+export type QuotePrice = {
+  title: string;
+  text: string;
+  /** Amount HT, in euros. */
+  ht: number;
+  /** Prefix the amount with "à partir de". */
+  from?: boolean;
+};
+
+export const quotePrices: QuotePrice[] = [
+  {
+    title: 'Déplacement',
+    text: 'Déplacement sur place à Paris et en Île-de-France, avant tout travail.',
+    ht: 65,
+  },
+  {
+    title: 'Main-d’œuvre (par heure)',
+    text: 'Facturée au temps passé, avec un forfait minimum d’une heure.',
+    ht: 90,
+  },
+  {
+    title: 'Serrure 3 points certifiée A2P',
+    text: 'Fourniture et pose d’une serrure 3 points certifiée, pour une porte palière en étage.',
+    ht: 545,
+    from: true,
+  },
+  {
+    title: 'Serrure 5 points certifiée A2P',
+    text: 'Fourniture et pose d’une serrure 5 points certifiée, pour une porte plus exposée.',
+    ht: 900,
+    from: true,
+  },
+];
+
+export const quotePricesNote =
+  'Montants HT ; le TTC indiqué applique la TVA à 10 %, taux réduit des travaux d’amélioration et d’entretien des logements achevés depuis plus de deux ans, lorsque les conditions légales sont réunies. Les serrures 3 et 5 points s’entendent « à partir de » : le montant définitif dépend de la porte, du modèle et des finitions, sur devis gratuit validé avant intervention.';
+
+/** Amount TTC at the 10 % VAT rate. */
+export const withVat = (ht: number) => Math.round(ht * 110) / 100;
+
+/** French amount, two decimals only when needed: 65, 71,50, 599,50. */
+export const euros = (amount: number) =>
+  amount.toLocaleString('fr-FR', {
+    minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+    maximumFractionDigits: 2,
+  });

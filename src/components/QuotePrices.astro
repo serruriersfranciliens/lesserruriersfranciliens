@@ -1,0 +1,24 @@
+---
+import { euros, quotePrices, quotePricesNote, withVat } from '@/content/pricing';
+---
+
+<div>
+  <ul data-reveal="stagger" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    {quotePrices.map((p) => (
+      <li class="flex flex-col rounded-b-lg border-t-4 border-brand bg-card p-6 shadow-sm">
+        <h3 class="mb-2 text-2xl">{p.title}</h3>
+        <p class="mb-5 text-sm text-muted-foreground">{p.text}</p>
+        <div class="mt-auto">
+          {p.from && <span class="block text-sm text-muted-foreground">à partir de</span>}
+          <strong class="block font-heading text-4xl leading-none text-brand-ink">
+            {euros(p.ht)} €<span class="ml-1.5 text-lg">HT</span>
+          </strong>
+          <span class="mt-2 block text-sm text-muted-foreground">
+            soit {euros(withVat(p.ht))} € TTC (TVA 10 %)
+          </span>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <p class="mt-5 text-sm text-muted-foreground">{quotePricesNote}</p>
+</div>
