@@ -300,6 +300,288 @@ export const brands: Brand[] = [
     ],
     context: 'Rencontré sur des portes blindées et des portes de parties communes.',
   },
+  {
+    slug: 'mottura',
+    name: 'Mottura',
+    origin: 'Italie, depuis 1973 (groupe ASSA ABLOY)',
+    summary: 'Serrures de portes blindées et cylindres haute sécurité à clés protégées.',
+    intro:
+      'Mottura est un fabricant italien fondé à Turin en 1973, spécialisé dans les serrures de haute sécurité pour portes en bois, portes blindées et coffres. Ses cylindres à clés protégées équipent de nombreuses portes blindées en Île-de-France.',
+    products: [
+      {
+        title: 'Cylindres haute sécurité',
+        text: 'Cylindres Champions (C38, C43…) à clés protégées, reproductibles uniquement sur présentation de la carte de propriété.',
+      },
+      {
+        title: 'Serrures de portes blindées',
+        text: 'Serrures en applique ou à larder pour portes blindées, parfois à deux cylindres.',
+      },
+      {
+        title: 'Verrous et protections de cylindre',
+        text: 'Verrous de sûreté et protections de cylindre pour compléter une fermeture existante.',
+      },
+    ],
+    context:
+      'Sur les portes blindées d’appartements, en particulier celles installées par des fabricants italiens.',
+  },
+  {
+    slug: 'pollux',
+    name: 'Pollux',
+    origin: 'France, depuis 1929',
+    summary: 'Serrures mécaniques et électroniques fabriquées en France, et contrôle d’accès.',
+    intro:
+      'Pollux est un fabricant français de serrures mécaniques et électroniques installé à Palaiseau, dans l’Essonne. L’entreprise familiale, créée en 1929, conçoit et fabrique en France des serrures de portes palières et des systèmes de contrôle d’accès.',
+    products: [
+      {
+        title: 'Serrures de portes palières',
+        text: 'Serrures mécaniques en applique, à un ou plusieurs points, pour portes d’appartement et de parties communes.',
+      },
+      {
+        title: 'Contrôle d’accès',
+        text: 'Solution de contrôle d’accès autonome, sans câblage, où la clé est remplacée par un badge ou un smartphone.',
+      },
+      {
+        title: 'Organigrammes',
+        text: 'Organigrammes mécaniques ou électroniques pour gérer les accès d’un immeuble.',
+      },
+    ],
+    context:
+      'Sur des portes palières et des portes de hall de copropriété, surtout en Île-de-France où le fabricant est implanté.',
+  },
+  {
+    slug: 'jpm',
+    name: 'JPM',
+    origin: 'France, depuis 1645',
+    summary: 'Serrures à larder et en applique, cylindres et organigrammes.',
+    intro:
+      'JPM est une marque française de serrurerie dont l’origine remonte à 1645, selon son historique officiel. Aujourd’hui basée à Montrouge, elle couvre les serrures à larder, les serrures en applique, les cylindres et les organigrammes pour les bâtiments résidentiels et tertiaires.',
+    products: [
+      {
+        title: 'Serrures à larder',
+        text: 'Serrures monopoints à larder pour portes intérieures et extérieures, certaines compatibles avec les blocs-portes coupe-feu.',
+      },
+      {
+        title: 'Serrures en applique',
+        text: 'Serrures pour portes en rénovation, grilles et portails.',
+      },
+      {
+        title: 'Cylindres et organigrammes',
+        text: 'Cylindres conformes à la norme EN 1303, permettant de constituer des organigrammes complexes.',
+      },
+    ],
+    context:
+      'Dans les immeubles de bureaux, les établissements recevant du public et les copropriétés.',
+  },
+  {
+    slug: 'dierre',
+    name: 'Dierre',
+    origin: 'Italie, depuis 1975 (filiale française depuis 1998)',
+    summary: 'Portes blindées et serrures de sécurité produites par le fabricant.',
+    intro:
+      'Dierre est un fabricant italien de portes blindées et de fermetures de sécurité, créé en 1975 par les frères De Robertis. Présente en France depuis 1998 via Dierre France, la marque fabrique elle-même ses serrures dans ses usines.',
+    products: [
+      {
+        title: 'Portes blindées',
+        text: 'Blocs-portes blindés pour appartements et maisons, avec serrure de sécurité intégrée.',
+      },
+      {
+        title: 'Serrures de sécurité',
+        text: 'Serrures et cylindres produits par le fabricant pour équiper ses portes.',
+      },
+      {
+        title: 'Portes intérieures et de garage',
+        text: 'Portes intérieures, portes de garage et fermetures de sécurité de la même gamme.',
+      },
+    ],
+    context: 'Sur des portes blindées d’appartements, notamment en résidence récente.',
+  },
+  {
+    slug: 'stremler',
+    name: 'Stremler',
+    origin: 'France',
+    summary: 'Serrures multipoints, serrures à larder et systèmes de tringles.',
+    intro:
+      'Stremler est une marque historique de serrurerie française, issue d’une activité industrielle développée à la fin du XIXe siècle. Elle est spécialisée dans les mécanismes de fermeture pour l’habitat et le bâtiment : serrures à larder, serrures multipoints et systèmes de tringles.',
+    products: [
+      {
+        title: 'Serrures multipoints',
+        text: 'Serrures 3 points et plus pour portes d’entrée et portes palières.',
+      },
+      {
+        title: 'Serrures à larder',
+        text: 'Serrures monopoints pour portes en bois, en rénovation comme en construction.',
+      },
+      {
+        title: 'Tringles et accessoires',
+        text: 'Systèmes de tringles et équipements de fermeture pour portes et menuiseries.',
+      },
+    ],
+    context: 'Sur des portes d’entrée et des portes palières d’immeubles récents ou rénovés.',
+  },
+  {
+    slug: 'metalux',
+    name: 'Metalux',
+    origin: 'France, depuis 1830 (groupe DOM Security)',
+    summary: 'Serrures pour profil étroit et portes métalliques, cylindres et barres anti-panique.',
+    intro:
+      'Metalux est une marque française du groupe DOM Security, dont les ateliers sont à Saint-Dizier. Son origine est revendiquée en 1830. Elle est réputée pour ses serrures de profils métalliques étroits, très utilisées sur les portes métalliques et les portes de parties communes.',
+    products: [
+      {
+        title: 'Serrures pour profil étroit',
+        text: 'La serrure n°7 et les gammes destinées aux portes métalliques à profil étroit.',
+      },
+      {
+        title: 'Serrures en applique et à larder',
+        text: 'Serrures pour portes bois, portes métalliques et portes vitrées.',
+      },
+      {
+        title: 'Barres anti-panique et gâches',
+        text: 'Barres anti-panique, gâches électriques et cylindres pour les bâtiments recevant du public.',
+      },
+    ],
+    context: 'Sur les portes métalliques de halls, de caves et de locaux techniques.',
+  },
+  {
+    slug: 'vak',
+    name: 'VAK',
+    origin: 'France, marque de Picard Serrures',
+    summary:
+      'Serrures de haute sécurité en applique et clés protégées, fabriquées par Picard Serrures.',
+    intro:
+      'VAK est la marque de serrures de haute sécurité de Picard Serrures, fabricant français du Vimeu. Ses serrures en applique équipent des portes d’appartement et des portes blindées, avec des clés dont la reproduction est réservée au fabricant.',
+    products: [
+      {
+        title: 'Serrures en applique',
+        text: 'Serrures de sécurité en applique, dont la gamme Sérénis, certifiées A2P selon les modèles.',
+      },
+      {
+        title: 'Jeux de pompes et clés',
+        text: 'Blocs et jeux de pompes à clés protégées (Vakmobil…), dont la copie passe obligatoirement par le fabricant.',
+      },
+      {
+        title: 'Portes blindées équipées',
+        text: 'Serrures VAK montées d’origine sur des portes blindées du même fabricant.',
+      },
+    ],
+    context:
+      'Sur des portes palières et des portes blindées installées par des serruriers du réseau Picard.',
+  },
+  {
+    slug: 'muel',
+    name: 'Muel',
+    origin: 'France, depuis 1896 (groupe Tordjman Métal)',
+    summary: 'Serrures en applique de 1 à 7 points, fabriquées en France.',
+    intro:
+      'Muel est une marque historique de serrurerie française, issue d’une entreprise créée en 1896 et acquise par le groupe Tordjman Métal en 2011. Elle propose une large gamme de serrures en applique et encastrées, du simple point au 7 points.',
+    products: [
+      {
+        title: 'Serrures multipoints en applique',
+        text: 'Serrures 3, 5 et 7 points en applique, certifiées A2P selon les modèles.',
+      },
+      {
+        title: 'Serrures encastrées',
+        text: 'Serrures intégrées à l’intérieur de la porte, pour les menuiseries bois.',
+      },
+      {
+        title: 'Cylindres',
+        text: 'Serrures à un ou deux cylindres, avec cylindres de sécurité à clés protégées.',
+      },
+    ],
+    context:
+      'Sur des portes palières et des portes d’entrée d’appartement, souvent après blindage.',
+  },
+  {
+    slug: 'reelax',
+    name: 'Reelax',
+    origin: 'France, marque du groupe Tordjman Métal depuis 1998',
+    summary: 'Serrures de sécurité, blindages et portes blindées fabriqués en France.',
+    intro:
+      'Reelax est la marque de serrures du groupe Tordjman Métal, qui a acquis en 1998 la marque Reel et l’a renommée Reelax. Elle couvre la sécurité de la porte : serrures de sécurité, blindages et portes blindées, avec des mécanismes fabriqués par le groupe.',
+    products: [
+      {
+        title: 'Serrures de sécurité',
+        text: 'Serrures en applique et encastrées pour portes d’appartement et portes blindées.',
+      },
+      {
+        title: 'Blindages de porte',
+        text: 'Kits de blindage pour renforcer une porte existante : plaque d’acier, cornières anti-pince, serrure multipoints.',
+      },
+      {
+        title: 'Portes blindées',
+        text: 'Blocs-portes blindés fabriqués en France, équipés des serrures de la marque.',
+      },
+    ],
+    context: 'Sur des portes blindées et des portes palières installées en Île-de-France.',
+  },
+  {
+    slug: 'locinox',
+    name: 'Locinox',
+    origin: 'Belgique, depuis 1988',
+    summary: 'Serrures et quincaillerie pour portails, portillons et clôtures.',
+    intro:
+      'Locinox est un fabricant belge fondé en 1988, spécialisé dans les équipements de verrouillage et de contrôle d’accès pour portails, portillons et clôtures : serrures, ferme-portes, charnières et accessoires. Ses produits sont conçus pour l’extérieur et pour un montage rapide.',
+    products: [
+      {
+        title: 'Serrures de portail',
+        text: 'Serrures et verrous pour portails et portillons, réversibles gauche/droite selon les modèles.',
+      },
+      {
+        title: 'Ferme-portes',
+        text: 'Ferme-portes hydrauliques pour portails et portillons battants.',
+      },
+      {
+        title: 'Charnières et accessoires',
+        text: 'Charnières réglables, butées et fixations rapides pour portails.',
+      },
+    ],
+    context: 'Sur les portails et portillons de maisons et de copropriétés.',
+  },
+  {
+    slug: 'decayeux',
+    name: 'Decayeux',
+    origin: 'France, depuis 1872',
+    summary: 'Boîtes aux lettres, portes de hall et serrures fabriquées en France.',
+    intro:
+      'Decayeux est une entreprise familiale française fondée en 1872, spécialisée dans les boîtes aux lettres, les portes de hall et les serrures. Elle équipe les halls d’immeubles et les parties communes depuis un siècle et demi.',
+    products: [
+      {
+        title: 'Boîtes aux lettres et à colis',
+        text: 'Boîtes aux lettres normalisées et boîtes à colis pour halls d’immeubles.',
+      },
+      {
+        title: 'Portes de hall et palières',
+        text: 'Portes de hall, portes palières et portes sécurisées.',
+      },
+      {
+        title: 'Serrures et cylindres',
+        text: 'Serrures, cylindres et coffres-forts pour logements et parties communes.',
+      },
+    ],
+    context: 'Sur les portes de hall et les boîtes aux lettres des copropriétés.',
+  },
+  {
+    slug: 'marc',
+    name: 'MARC',
+    origin: 'Portugal, depuis 1966 (groupe ASSA ABLOY depuis 2021)',
+    summary: 'Serrures, cylindres et batteuses pour portes bois, aluminium et métalliques.',
+    intro:
+      'MARC est une marque portugaise de serrures et de fermetures, fondée en 1966 à Águeda et rattachée au groupe ASSA ABLOY depuis 2021. Elle produit des serrures, des cylindres et des batteuses pour portes en bois, en aluminium et métalliques.',
+    products: [
+      {
+        title: 'Serrures en applique et à larder',
+        text: 'Serrures pour portes bois, portes métalliques et profilés aluminium.',
+      },
+      {
+        title: 'Cylindres',
+        text: 'Cylindres européens, avec organigrammes de clés selon les gammes.',
+      },
+      {
+        title: 'Batteuses',
+        text: 'Batteuses et fermetures complémentaires pour portes.',
+      },
+    ],
+    context: 'Sur des portes d’entrée et des portes de locaux, notamment en construction neuve.',
+  },
 ];
 
 // What we do on any brand: shown on every brand page.
