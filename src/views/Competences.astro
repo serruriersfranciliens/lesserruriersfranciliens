@@ -34,9 +34,6 @@ const subnavLink =
           {s.title}
         </a>
       ))}
-      <a href="#tarifs" class={subnavLink}>
-        Tarifs
-      </a>
       <a href="#bien-choisir" class={subnavLink}>
         Bien choisir sa serrure
       </a>
@@ -63,31 +60,22 @@ const subnavLink =
           </div>
         ))}
       </div>
+      {service.id === 'depannage' && (
+        <div data-reveal="up" class="mt-14 rounded-xl bg-cream p-6 md:p-10">
+          <h3 class="mb-6 text-3xl md:text-4xl">Tarifs d’ouverture de porte</h3>
+          <OpeningPrices heading="h4" />
+        </div>
+      )}
+      {service.id === 'serrures' && (
+        <div data-reveal="up" class="mt-14 rounded-xl bg-cream p-6 md:p-10">
+          <h3 class="mb-6 text-3xl md:text-4xl">
+            Déplacement, main-d’œuvre et serrures multipoints
+          </h3>
+          <QuotePrices />
+        </div>
+      )}
     </Section>
   ))}
-
-  <Section id="tarifs" tone="cream" class="border-y-4 border-brand">
-    <SectionHeading
-      eyebrow="Tarifs"
-      title="Nos tarifs"
-      lead="Des forfaits fixes pour les ouvertures de porte, des tarifs à la carte pour les travaux sur devis : dans les deux cas, le prix est connu avant l’intervention."
-    />
-
-    <div class="grid gap-14">
-      <div>
-        <h3 data-reveal="up" class="mb-6 text-3xl md:text-4xl">
-          Ouverture de porte : prix fixes
-        </h3>
-        <OpeningPrices heading="h4" />
-      </div>
-      <div>
-        <h3 data-reveal="up" class="mb-6 text-3xl md:text-4xl">
-          Déplacement, main-d’œuvre et serrures multipoints
-        </h3>
-        <QuotePrices />
-      </div>
-    </div>
-  </Section>
 
   <Section tone="dark" id="bien-choisir">
     <SectionHeading

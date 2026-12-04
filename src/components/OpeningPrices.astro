@@ -6,12 +6,12 @@ const { heading: Heading = 'h3' } = Astro.props;
 ---
 
 <div>
-  <ul data-reveal="stagger" class="grid gap-5 md:grid-cols-3">
+  <ul data-reveal="stagger" class="grid gap-5 md:grid-cols-3 md:grid-rows-[auto_auto_auto]">
     {openingPrices.map((p) => (
       <li
-        class="flex flex-col rounded-b-lg border-t-4 border-brand bg-card p-6 shadow-sm"
+        class="flex flex-col rounded-b-lg border-t-4 border-brand bg-card p-6 shadow-sm md:row-span-3 md:grid md:grid-rows-subgrid"
       >
-        <Heading class="mb-2 text-2xl">{p.title}</Heading>
+        <Heading class="mb-2 text-xl">{p.title}</Heading>
         <p class="mb-5 text-sm text-muted-foreground">{p.text}</p>
         <div class="mt-auto">
           <strong class="block font-heading text-6xl leading-none text-brand-ink">

@@ -3,15 +3,17 @@ import { euros, quotePrices, quotePricesNote, withVat } from '@/content/pricing'
 ---
 
 <div>
-  <ul data-reveal="stagger" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+  <ul data-reveal="stagger" class="grid gap-5 lg:grid-cols-4 lg:grid-rows-[auto_auto_auto]">
     {quotePrices.map((p) => (
       <li
-        class="flex flex-col rounded-b-lg border-t-4 border-brand bg-card p-6 shadow-sm md:p-7"
+        class="flex flex-col rounded-b-lg border-t-4 border-brand bg-card p-6 shadow-sm md:p-7 lg:row-span-3 lg:grid lg:grid-rows-subgrid"
       >
-        <h4 class="mb-2 text-2xl">{p.title}</h4>
-        <p class="mb-6 text-sm text-muted-foreground">{p.text}</p>
+        <h4 class="mb-2 text-xl">{p.title}</h4>
+        <p class="mb-5 text-sm text-muted-foreground">{p.text}</p>
         <div class="mt-auto">
-          {p.from && <span class="block text-sm text-muted-foreground">à partir de</span>}
+          <span class="block min-h-5 text-sm text-muted-foreground">
+            {p.from && 'à partir de'}
+          </span>
           <strong class="block font-heading text-6xl leading-none text-brand-ink">
             {euros(p.ht)} €<span class="ml-1.5 text-xl">HT</span>
           </strong>
