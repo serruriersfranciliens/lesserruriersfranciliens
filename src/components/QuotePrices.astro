@@ -14,7 +14,7 @@ import { euros, quotePrices, quotePricesNote, withVat } from '@/content/pricing'
           <span class="block min-h-5 text-sm text-muted-foreground">
             {p.from && 'à partir de'}
           </span>
-          <strong class="block font-heading leading-none text-brand-ink text-[clamp(2.5rem,3.2vw,3.75rem)]">
+          <strong class="block font-heading leading-none whitespace-nowrap text-brand-ink text-[clamp(2.25rem,2.9vw,2.875rem)]">
             {euros(withVat(p.ht))} €<span class="ml-1.5 text-xl">TTC</span>
           </strong>
           <span class="mt-2 block text-xs whitespace-nowrap text-muted-foreground">
