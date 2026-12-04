@@ -15,12 +15,13 @@ import SectionHeading from '@/components/SectionHeading.astro';
   </PageHeader>
 
   <Section>
+    <SectionHeading eyebrow="Marques" title="Les marques que nous dépannons" />
     <div data-reveal="stagger" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {brands.map((b) => (
         <a href={brandPath(b.slug)} class="group">
           <Card class="h-full p-2 transition-colors group-hover:ring-brand">
             <CardContent>
-              <h2 class="mb-1 text-3xl group-hover:text-brand-ink">{b.name}</h2>
+              <h3 class="mb-1 text-3xl group-hover:text-brand-ink">{b.name}</h3>
               <p class="mb-3 text-xs tracking-wide text-muted-foreground uppercase">
                 {b.origin}
               </p>

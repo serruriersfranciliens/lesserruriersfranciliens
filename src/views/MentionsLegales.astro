@@ -6,6 +6,8 @@ import Section from '@/components/Section.astro';
 const { legal } = company;
 
 const versionDate = '19 novembre 2026';
+// Machine-readable form of `versionDate`, for <time datetime>.
+const versionDateTime = '2026-11-19';
 
 // Sommaire: keep in sync with the ids below.
 const toc = [
@@ -37,7 +39,7 @@ const list = 'list-disc space-y-1 pl-6';
 <>
   <PageHeader eyebrow="Informations" title="Mentions légales">
     Éditeur du site, hébergement, conditions d’utilisation et données personnelles. Version en
-    vigueur au {versionDate}.
+    vigueur au <time datetime={versionDateTime}>{versionDate}</time>.
   </PageHeader>
 
   <Section>
@@ -66,7 +68,7 @@ const list = 'list-disc space-y-1 pl-6';
           L’éditeur de ce site est la société « {company.name} », SAS, société par actions
           simplifiée, au capital de 1 200 €.
         </p>
-        <p>
+        <address class="not-italic">
           SIREN : {legal.siren} · SIRET : {legal.siret}
           <br />
           N° de TVA intracommunautaire : {legal.vat}
@@ -79,7 +81,7 @@ const list = 'list-disc space-y-1 pl-6';
           <br />
           Mail : <a href={`mailto:${company.email}`} class={link}>{company.email}</a> ·
           Téléphone : <a href={company.phoneHref} class={link}>{company.phone}</a>
-        </p>
+        </address>
         <p>
           (ci-après, « {company.name} », « Nous », « Notre », « Nos »).
         </p>
@@ -542,7 +544,9 @@ const list = 'list-disc space-y-1 pl-6';
               href={company.legal.mediator.claimUrl}
               class={link}
               rel="noopener"
-              target="_blank">{company.legal.mediator.claimUrl}</a
+              target="_blank">{company.legal.mediator.claimUrl}<span class="sr-only"
+                > (nouvelle fenêtre)</span
+              ></a
             >
           </p>
           <p>
@@ -559,7 +563,7 @@ const list = 'list-disc space-y-1 pl-6';
         </p>
 
         <p class="pt-6 text-sm text-muted-foreground">
-          Dernière mise à jour : {versionDate}. Voir aussi les <a href="/cgv" class={link}
+          Dernière mise à jour : <time datetime={versionDateTime}>{versionDate}</time>. Voir aussi les <a href="/cgv" class={link}
             >conditions générales de vente</a
           >.
         </p>

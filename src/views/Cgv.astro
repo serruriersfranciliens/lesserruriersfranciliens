@@ -7,6 +7,8 @@ import Section from '@/components/Section.astro';
 const { legal } = company;
 
 const versionDate = '19 novembre 2026';
+// Machine-readable form of `versionDate`, for <time datetime>.
+const versionDateTime = '2026-11-19';
 
 // Sommaire: keep in sync with the ids below.
 const toc = [
@@ -33,7 +35,7 @@ const link = 'font-medium text-brand-ink underline underline-offset-2 hover:text
 <>
   <PageHeader eyebrow="Conditions générales" title="Conditions générales de vente">
     Travaux de serrurerie, dépannage, réparation et entretien réalisés par {company.name} à Paris
-    et en Île-de-France. Version en vigueur au {versionDate}.
+    et en Île-de-France. Version en vigueur au <time datetime={versionDateTime}>{versionDate}</time>.
   </PageHeader>
 
   <Section>
@@ -53,7 +55,7 @@ const link = 'font-medium text-brand-ink underline underline-offset-2 hover:text
 
       <div class="space-y-4">
         <h2 id="prestataire" class={h2}>Le prestataire</h2>
-        <p>
+        <address class="not-italic">
           {legal.legalName}
           <br />
           {legal.legalForm}
@@ -73,10 +75,10 @@ const link = 'font-medium text-brand-ink underline underline-offset-2 hover:text
           Horaires : {company.hours}
           <br />
           Zone d’intervention : {company.zone}
-        </p>
+        </address>
         <p>
           Les présentes conditions générales de vente (ci-après « CGV ») sont applicables à
-          compter du {versionDate}. Elles sont accessibles à tout moment sur le site <a
+          compter du <time datetime={versionDateTime}>{versionDate}</time>. Elles sont accessibles à tout moment sur le site <a
             href="/cgv"
             class={link}>lesserruriersfranciliens.fr/cgv</a
           > et sont remises au CLIENT sur simple demande, avant la conclusion du contrat. La
@@ -425,7 +427,9 @@ const link = 'font-medium text-brand-ink underline underline-offset-2 hover:text
               href={company.legal.mediator.claimUrl}
               class={link}
               rel="noopener"
-              target="_blank">{company.legal.mediator.claimUrl}</a
+              target="_blank">{company.legal.mediator.claimUrl}<span class="sr-only"
+                > (nouvelle fenêtre)</span
+              ></a
             >
           </p>
           <p>
@@ -530,7 +534,7 @@ const link = 'font-medium text-brand-ink underline underline-offset-2 hover:text
         </div>
 
         <p class="pt-6 text-sm text-muted-foreground">
-          Dernière mise à jour : {versionDate}. Voir aussi les <a
+          Dernière mise à jour : <time datetime={versionDateTime}>{versionDate}</time>. Voir aussi les <a
             href="/mentions-legales"
             class={link}>mentions légales</a
           >.

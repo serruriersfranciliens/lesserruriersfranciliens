@@ -14,9 +14,9 @@ const { heading: Heading = 'h3' } = Astro.props;
         <Heading class="heading-card mb-2 text-[1.75rem]">{p.title}</Heading>
         <p class="mb-5 text-sm text-muted-foreground">{p.text}</p>
         <div class="mt-auto">
-          <strong class="block font-heading text-6xl leading-none text-brand-ink">
+          <span class="block font-heading text-6xl font-bold leading-none text-brand-ink">
             {p.price} €<span class="ml-1.5 text-xl">TTC</span>
-          </strong>
+          </span>
           <span class="mt-2 block text-xs whitespace-nowrap text-muted-foreground">
             Professionnels : {p.price} € HT
           </span>

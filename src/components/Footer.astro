@@ -27,36 +27,38 @@ const linkClass = 'transition-colors hover:text-brand';
 
     <div>
       <h2 class="mb-4 text-2xl text-brand">Contact</h2>
-      <ul class="grid gap-2.5 text-sm">
-        <li class="flex items-center justify-center gap-2.5 sm:justify-start">
-          <WhatsAppGlyph class="size-4 shrink-0 text-brand" />
-          <a href={company.whatsappHref} target="_blank" rel="noreferrer" class={linkClass}>
-            WhatsApp
-          </a>
-        </li>
-        <li class="flex items-center justify-center gap-2.5 sm:justify-start">
-          <Phone class="size-4 shrink-0 text-brand" aria-hidden="true" />
-          <a href={company.phoneHref} class={linkClass}>
-            {company.phone}
-          </a>
-        </li>
-        <li class="flex items-center justify-center gap-2.5 break-all sm:justify-start">
-          <Mail class="size-4 shrink-0 text-brand" aria-hidden="true" />
-          <a href={`mailto:${company.email}`} class={linkClass}>
-            {company.email}
-          </a>
-        </li>
-        <li class="flex items-center justify-center gap-2.5 sm:justify-start">
-          <Clock class="size-4 shrink-0 text-brand" aria-hidden="true" />
-          {company.hours}
-        </li>
-        <li class="flex items-center justify-center gap-2.5 sm:justify-start">
-          <MapPin class="size-4 shrink-0 text-brand" aria-hidden="true" />
-          <a href="/zones-intervention" class={linkClass}>
-            Paris et toute l’Île-de-France
-          </a>
-        </li>
-      </ul>
+      <address class="not-italic">
+        <ul class="grid gap-2.5 text-sm">
+          <li class="flex items-center justify-center gap-2.5 sm:justify-start">
+            <WhatsAppGlyph class="size-4 shrink-0 text-brand" />
+            <a href={company.whatsappHref} target="_blank" rel="noreferrer" class={linkClass}>
+              WhatsApp<span class="sr-only"> (nouvelle fenêtre)</span>
+            </a>
+          </li>
+          <li class="flex items-center justify-center gap-2.5 sm:justify-start">
+            <Phone class="size-4 shrink-0 text-brand" aria-hidden="true" />
+            <a href={company.phoneHref} class={linkClass}>
+              {company.phone}
+            </a>
+          </li>
+          <li class="flex items-center justify-center gap-2.5 break-all sm:justify-start">
+            <Mail class="size-4 shrink-0 text-brand" aria-hidden="true" />
+            <a href={`mailto:${company.email}`} class={linkClass}>
+              {company.email}
+            </a>
+          </li>
+          <li class="flex items-center justify-center gap-2.5 sm:justify-start">
+            <Clock class="size-4 shrink-0 text-brand" aria-hidden="true" />
+            {company.hours}
+          </li>
+          <li class="flex items-center justify-center gap-2.5 sm:justify-start">
+            <MapPin class="size-4 shrink-0 text-brand" aria-hidden="true" />
+            <a href="/zones-intervention" class={linkClass}>
+              Paris et toute l’Île-de-France
+            </a>
+          </li>
+        </ul>
+      </address>
     </div>
 
     <div>

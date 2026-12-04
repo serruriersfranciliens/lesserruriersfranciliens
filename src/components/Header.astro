@@ -49,7 +49,7 @@ const { pathname } = Astro.props;
       href={company.whatsappHref}
       target="_blank"
       rel="noreferrer"
-      aria-label="WhatsApp"
+      aria-label="WhatsApp (nouvelle fenêtre)"
       class={cn(buttonVariants({ size: 'xl', variant: 'outline' }), 'hidden px-3 xl:inline-flex')}
     >
       <WhatsAppIcon variant="green" class="size-6" />
@@ -118,7 +118,7 @@ const { pathname } = Astro.props;
           class={cn(buttonVariants({ size: 'xl' }), 'w-full')}
         >
           <WhatsAppIcon variant="black" />
-          WhatsApp
+          WhatsApp<span class="sr-only"> (nouvelle fenêtre)</span>
         </a>
         <a
           href={company.phoneHref}

@@ -6,8 +6,9 @@ import { Award, BadgeEuro, Clock, FileCheck } from '@lucide/astro';
 export const company = {
   name: 'Les Serruriers Franciliens',
   tagline: 'Serrurerie & blindage en Île-de-France',
-  // Landline shown on the site for calls.
-  phone: '01 70 07 20 00',
+  // Landline shown on the site for calls. Non-breaking spaces: the number never breaks
+  // over two lines, whatever the layout.
+  phone: '01\u00a070\u00a007\u00a020\u00a000',
   phoneHref: 'tel:+33170072000',
   phoneE164: '+33170072000',
   email: 'serruriersfranciliens@gmail.com',
@@ -57,7 +58,7 @@ export const company = {
       name: 'CM2C – Centre de la Médiation de la Consommation de Conciliateurs de Justice',
       shortName: 'CM2C',
       address: '49 rue de Ponthieu, 75008 Paris',
-      phone: '01 89 47 00 14',
+      phone: '01\u00a089\u00a047\u00a000\u00a014',
       phoneHref: 'tel:+33189470014',
       email: 'litiges@cm2c.net',
       claimUrl: 'https://www.cm2c.net/declarer-un-litige.php',

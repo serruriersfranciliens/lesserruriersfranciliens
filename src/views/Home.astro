@@ -33,10 +33,10 @@ const linkArrow = 'inline-flex items-center gap-1.5 font-semibold text-brand-ink
     <div class="container-site relative grid items-center gap-12 lg:grid-cols-2">
       <div>
         <Eyebrow class="mb-5 motion-safe:animate-rise">
-          Serrurerie & blindage · 7j/7
+          Serrurerie &amp; blindage · 7j/7
         </Eyebrow>
         <h1 class="mb-6 text-[2.5rem] motion-safe:animate-rise motion-safe:[animation-delay:80ms] md:text-[3.5rem]">
-          Serrurier à Paris <span class="whitespace-nowrap">& Île-de-France</span>{' '}
+          Serrurier à Paris <span class="whitespace-nowrap">&amp; Île-de-France</span>{' '}
           <span class="text-brand">au service des particuliers et des professionnels</span>
         </h1>
         <p class="mb-7 max-w-xl text-lg text-muted-foreground motion-safe:animate-rise motion-safe:[animation-delay:180ms]">
@@ -57,7 +57,7 @@ const linkArrow = 'inline-flex items-center gap-1.5 font-semibold text-brand-ink
             )}
           >
             <WhatsAppIcon variant="white" />
-            WhatsApp
+            WhatsApp<span class="sr-only"> (nouvelle fenêtre)</span>
           </a>
           <a
             href={company.phoneHref}
@@ -259,7 +259,7 @@ const linkArrow = 'inline-flex items-center gap-1.5 font-semibold text-brand-ink
            
             class="flex flex-col rounded-r-lg border-l-4 border-brand bg-background p-4"
           >
-            <strong class="font-heading text-4xl leading-none">{d.code}</strong>
+            <span class="font-heading text-4xl font-bold leading-none">{d.code}</span>
             <span class="text-sm text-muted-foreground">{d.name}</span>
           </li>
         ))}

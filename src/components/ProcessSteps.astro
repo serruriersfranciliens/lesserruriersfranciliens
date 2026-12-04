@@ -1,5 +1,8 @@
 ---
 import { processSteps } from '@/content/company';
+
+type Props = { heading?: 'h3' | 'h4' };
+const { heading: Heading = 'h3' } = Astro.props;
 ---
 
 <ol data-reveal="stagger" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
@@ -8,7 +11,7 @@ import { processSteps } from '@/content/company';
       <span class="mb-2 block font-heading text-5xl leading-none text-brand" aria-hidden="true">
         {String(i + 1).padStart(2, '0')}
       </span>
-      <h3 class="mb-2 text-2xl">{step.title}</h3>
+      <Heading class="mb-2 text-2xl">{step.title}</Heading>
       <p class="text-sm text-muted-foreground">{step.text}</p>
     </li>
   ))}

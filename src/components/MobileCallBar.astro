@@ -8,8 +8,9 @@ import { cn } from '@/lib/utils';
 // Fixed bottom bar on small screens: call, WhatsApp or ask for a quote in one tap.
 ---
 
-<div
+<nav
   data-cta="barre-mobile"
+  aria-label="Actions rapides"
   class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 gap-2 bg-ink px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-[0_-6px_20px_rgb(0_0_0/0.2)] md:hidden"
 >
   <a
@@ -19,7 +20,7 @@ import { cn } from '@/lib/utils';
     class={cn(buttonVariants({ size: 'xl' }), 'w-full gap-1 px-1 text-sm')}
   >
     <WhatsAppIcon variant="black" class="size-4.5" />
-    WhatsApp
+    WhatsApp<span class="sr-only"> (nouvelle fenêtre)</span>
   </a>
   <a
     href={company.phoneHref}
@@ -41,4 +42,4 @@ import { cn } from '@/lib/utils';
     <FileText aria-hidden="true" />
     Devis
   </a>
-</div>
+</nav>

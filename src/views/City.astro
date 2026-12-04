@@ -61,7 +61,7 @@ const sameDepartment = departmentCities(city, nearby);
           class={buttonVariants({ size: 'xl', variant: 'outline' })}
         >
           <WhatsAppIcon variant="black" />
-          WhatsApp
+          WhatsApp<span class="sr-only"> (nouvelle fenêtre)</span>
         </a>
       </div>
     </div>
@@ -104,7 +104,7 @@ const sameDepartment = departmentCities(city, nearby);
               class={buttonVariants({ size: 'xl' })}
             >
               <WhatsAppIcon variant="black" />
-              WhatsApp
+              WhatsApp<span class="sr-only"> (nouvelle fenêtre)</span>
             </a>
             <a
               href={company.phoneHref}

@@ -83,7 +83,11 @@ const subnavLink =
       title="Comprendre la certification A2P"
       lead="Délivrée après des tests de résistance à l’effraction, la certification A2P classe serrures et cylindres en trois niveaux. Elle est souvent exigée par les assureurs : nous vous aidons à choisir le niveau adapté."
     />
-    <Table data-reveal="up" class="min-w-xl text-base">
+    <Table
+      data-reveal="up"
+      class="min-w-xl text-base"
+      caption="Niveaux de certification A2P et résistance à l’effraction"
+    >
       <TableHeader>
         <TableRow class="hover:bg-transparent">
           <TableHead class="text-xs tracking-widest text-muted-foreground uppercase">
@@ -120,9 +124,9 @@ const subnavLink =
     <div data-reveal="stagger" class="grid gap-5 md:grid-cols-3">
       {lockPoints.map((p) => (
         <div class="rounded-lg border bg-card p-6">
-          <strong class="mb-1 block font-heading text-5xl leading-none text-brand">
+          <span class="mb-1 block font-heading text-5xl font-bold leading-none text-brand">
             {p.points}
-          </strong>
+          </span>
           <h3 class="mb-2 text-2xl">{p.title}</h3>
           <p class="text-sm text-muted-foreground">{p.text}</p>
         </div>
