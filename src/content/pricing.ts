@@ -23,7 +23,8 @@ export const openingPricesNote =
   'Prix fixes, déplacement et main-d’œuvre inclus. Montants TTC pour les particuliers ; pour les professionnels, mêmes montants HT. Pièces éventuelles en supplément, sur devis gratuit et validé avant intervention.';
 
 // Rates for the interventions quoted on estimate (travel, labour, multipoint locks).
-// Amounts are HT; the TTC is shown at the 10 % VAT rate of housing works.
+// Amounts are HT; the cards show the TTC at the 10 % VAT rate of housing works,
+// with the HT price as the professional price.
 export type QuotePrice = {
   title: string;
   text: string;
@@ -59,7 +60,7 @@ export const quotePrices: QuotePrice[] = [
 ];
 
 export const quotePricesNote =
-  'Montants HT ; le TTC indiqué applique la TVA à 10 %, taux réduit des travaux d’amélioration et d’entretien des logements achevés depuis plus de deux ans, lorsque les conditions légales sont réunies. Les serrures 3 et 5 points s’entendent « à partir de » : le montant définitif dépend de la porte, du modèle et des finitions, sur devis gratuit validé avant intervention.';
+  'Montants TTC pour les particuliers, TVA à 10 % comprise : taux réduit des travaux d’amélioration et d’entretien des logements achevés depuis plus de deux ans, lorsque les conditions légales sont réunies. Les professionnels paient les montants HT indiqués. Les serrures 3 et 5 points s’entendent « à partir de » : le montant définitif dépend de la porte, du modèle et des finitions, sur devis gratuit validé avant intervention.';
 
 /** Amount TTC at the 10 % VAT rate. */
 export const withVat = (ht: number) => Math.round(ht * 110) / 100;
