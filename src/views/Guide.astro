@@ -1,0 +1,138 @@
+---
+import { CalendarCheck, ExternalLink } from '@lucide/astro';
+import { guides, guidePath, type Guide } from '@/content/guides';
+import CtaBand from '@/components/CtaBand.astro';
+import Faq from '@/components/Faq.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Section from '@/components/Section.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Table from '@/components/ui/Table.astro';
+import TableBody from '@/components/ui/TableBody.astro';
+import TableCell from '@/components/ui/TableCell.astro';
+import TableHead from '@/components/ui/TableHead.astro';
+import TableHeader from '@/components/ui/TableHeader.astro';
+import TableRow from '@/components/ui/TableRow.astro';
+
+type Props = { guide: Guide };
+const { guide } = Astro.props;
+
+const related = guides.filter((g) => guide.related.includes(g.slug));
+const reviewed = new Date(`${guide.reviewed}T12:00:00Z`).toLocaleDateString('fr-FR', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+const chip = 'rounded-full bg-muted px-3 py-1.5 text-sm';
+---
+
+<>
+  <PageHeader eyebrow="Guide pratique" title={guide.question}>
+    {guide.answer}
+  </PageHeader>
+
+  <Section>
+    <div class="max-w-3xl">
+      {guide.sections.map((section, i) => (
+        <div class={i > 0 ? 'mt-14' : ''}>
+          <h2 class="mb-4 text-4xl md:text-5xl">{section.title}</h2>
+          {section.paragraphs.map((p) => (
+            <p class="mb-4 text-lg text-muted-foreground">{p}</p>
+          ))}
+          {section.list && (
+            <ul class="mb-4 grid gap-2 text-muted-foreground">
+              {section.list.map((item) => (
+                <li class="flex gap-3">
+                  <span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          )}
+          {section.table && (
+            <div data-reveal="up" class="my-8">
+              <Table class="min-w-xl">
+                <caption class="sr-only">{section.table.caption}</caption>
+                <TableHeader>
+                  <TableRow class="hover:bg-transparent">
+                    {section.table.head.map((h) => (
+                      <TableHead class="text-xs tracking-widest text-muted-foreground uppercase">
+                        {h}
+                      </TableHead>
+                    ))}
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {section.table.rows.map((row) => (
+                    <TableRow class="hover:bg-transparent">
+                      {row.map((cell, c) =>
+                        c === 0 ? (
+                          <TableHead scope="row" class="py-4 font-medium whitespace-normal">
+                            {cell}
+                          </TableHead>
+                        ) : (
+                          <TableCell class="py-4 whitespace-normal">{cell}</TableCell>
+                        ),
+                      )}
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          )}
+        </div>
+      ))}
+
+      <div class="mt-14 border-t pt-8">
+        <h2 class="mb-3 text-3xl">Sources</h2>
+        <ul class="grid gap-2 text-sm">
+          {guide.sources.map((source) => (
+            <li>
+              <a
+                href={source.url}
+                target="_blank"
+                rel="noreferrer"
+                class="inline-flex items-start gap-2 text-muted-foreground hover:text-brand-ink hover:underline"
+              >
+                <ExternalLink class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                {source.label}
+                <span class="sr-only"> (nouvelle fenêtre)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
+          <CalendarCheck class="size-4 shrink-0 text-brand-ink" aria-hidden="true" />
+          Contenu vérifié le {reviewed}.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="cream">
+    <SectionHeading eyebrow="Questions fréquentes" title="Vos questions sur ce sujet" />
+    <Faq items={guide.faq} />
+  </Section>
+
+  <Section tone="paper">
+    <SectionHeading eyebrow="À lire aussi" title="Sur le même sujet" />
+    <ul data-reveal="stagger" class="flex flex-wrap gap-2">
+      {related.map((g) => (
+        <li>
+          <a href={guidePath(g.slug)} class={`${chip} inline-block bg-background hover:text-brand-ink`}>
+            {g.question}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a
+          href="/guides"
+          class={`${chip} inline-block bg-background font-semibold text-brand-ink hover:underline`}
+        >
+          Tous nos guides
+        </a>
+      </li>
+    </ul>
+  </Section>
+
+  <CtaBand />
+</>

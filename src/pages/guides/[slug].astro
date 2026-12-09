@@ -1,0 +1,16 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Layout from '@/layouts/Layout.astro';
+import GuidePage from '@/views/Guide.astro';
+import { guides, guidePath, type Guide } from '@/content/guides';
+import { getPageMeta } from '@/content/seo';
+
+export const getStaticPaths = (() =>
+  guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }))) satisfies GetStaticPaths;
+
+const { guide } = Astro.props as { guide: Guide };
+---
+
+<Layout meta={getPageMeta(guidePath(guide.slug))}>
+  <GuidePage guide={guide} />
+</Layout>

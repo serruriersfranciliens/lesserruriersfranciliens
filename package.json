@@ -7,6 +7,7 @@
     "dev": "astro dev",
     "build": "tsc -b && astro build",
     "check:links": "node scripts/check-links.mjs",
+    "check:cities": "node scripts/check-cities.mjs",
     "preview": "astro preview",
     "format": "prettier --write src astro.config.ts"
   },

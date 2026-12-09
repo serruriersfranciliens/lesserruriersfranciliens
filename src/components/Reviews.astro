@@ -1,0 +1,52 @@
+---
+import { Star } from '@lucide/astro';
+import { ratingSummary, type Review } from '@/content/reviews';
+
+// Renders nothing as long as no review is published: see `src/content/reviews.ts`.
+type Props = { items: Review[]; class?: string };
+const { items, class: className } = Astro.props;
+
+const summary = ratingSummary(items);
+const dateFormat = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' });
+---
+
+{
+  summary && (
+    <div class={className}>
+      <p class="mb-6 flex items-center gap-2 font-medium">
+        <span class="flex gap-0.5" aria-hidden="true">
+          {Array.from({ length: 5 }, (_, i) => (
+            <Star
+              class={i < Math.round(summary.value) ? 'size-4 fill-brand text-brand' : 'size-4 text-muted-foreground'}
+            />
+          ))}
+        </span>
+        {summary.value.toString().replace('.', ',')} / 5 sur {summary.count} avis
+      </p>
+      <ul class="grid gap-6 md:grid-cols-2">
+        {items.map((review) => (
+          <li class="border-t-2 pt-5">
+            <p class="mb-3 text-muted-foreground">« {review.body} »</p>
+            <p class="text-sm font-semibold">
+              {review.author}
+              <span class="font-normal text-muted-foreground">
+                — {review.role}, {dateFormat.format(new Date(`${review.date}T12:00:00Z`))}
+              </span>
+            </p>
+            {review.source && (
+              <a
+                href={review.source.url}
+                target="_blank"
+                rel="noreferrer"
+                class="text-sm text-brand-ink underline"
+              >
+                {review.source.label}
+                <span class="sr-only"> (nouvelle fenêtre)</span>
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

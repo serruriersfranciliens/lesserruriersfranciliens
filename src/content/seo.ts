@@ -3,8 +3,10 @@ import { cities, departmentNames } from './cities';
 import { cityFaq } from './city-faq';
 import { company } from './company';
 import { generalFaq } from './faq';
+import { guides, guidePath } from './guides';
 import { openingPrices } from './pricing';
 import { proFaq } from './professionals';
+import { ratingSummary } from './reviews';
 import { services } from './services';
 import { siteUrl } from './site';
 import { zones } from './zones';
@@ -26,6 +28,15 @@ export type PageMeta = {
   parent?: { label: string; path: string };
   /** City name, for a Service JSON-LD scoped to that city. */
   areaServed?: string;
+  /** Publication date of a guide page, for the Article JSON-LD. */
+  articleReviewed?: string;
+};
+
+/** Meta description from a full sentence: cut on a word boundary, 155 chars max. */
+const clip = (text: string, max = 155) => {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(' '))}…`;
 };
 
 const suffix = ` | ${company.name}`;
@@ -71,6 +82,14 @@ export const pages: PageMeta[] = [
     description:
       'Nos serruriers interviennent 7j/7 à Paris et dans les Hauts-de-Seine, la Seine-Saint-Denis, le Val-de-Marne, les Yvelines, l’Essonne, le Val-d’Oise et la Seine-et-Marne.',
     label: 'Zones d’intervention',
+    priority: 0.8,
+  },
+  {
+    path: '/guides',
+    title: `Guides et réponses aux questions de serrurerie${suffix}`,
+    description:
+      'Prix d’ouverture, certification A2P, blindage de porte, clés perdues, copropriété : nos réponses détaillées et sourcées aux questions les plus fréquentes.',
+    label: 'Guides',
     priority: 0.8,
   },
   {
@@ -126,6 +145,21 @@ for (const city of cities) {
   });
 }
 
+const guidesParent = { label: 'Guides', path: '/guides' };
+
+for (const guide of guides) {
+  pages.push({
+    path: guidePath(guide.slug),
+    title: `${guide.question}${suffix}`,
+    description: clip(guide.answer),
+    label: guide.question,
+    priority: 0.7,
+    parent: guidesParent,
+    faq: guide.faq,
+    articleReviewed: guide.reviewed,
+  });
+}
+
 for (const brand of brands) {
   pages.push({
     path: brandPath(brand.slug),
@@ -177,12 +211,15 @@ export const absoluteUrl = (path: string) => (path === '/' ? `${siteUrl}/` : `${
 const businessId = `${siteUrl}/#business`;
 
 function localBusiness() {
+  const rating = ratingSummary();
   return {
     '@type': 'Locksmith',
     '@id': businessId,
     name: company.name,
     url: absoluteUrl('/'),
     image: `${siteUrl}/og-image.png`,
+    logo: `${siteUrl}/logo.png`,
+    priceRange: '€€',
     telephone: company.phoneE164,
     email: company.email,
     sameAs: [company.social.instagram, company.social.facebook],
@@ -195,6 +232,17 @@ function localBusiness() {
       addressLocality: company.legal.city,
       addressRegion: 'Île-de-France',
       addressCountry: 'FR',
+    },
+    // Coordinates of the registered office (geocoded with the French base adresse nationale).
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 48.869893,
+      longitude: 2.30194,
+    },
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.legal.address)}`,
+    founder: {
+      '@type': 'Person',
+      name: company.legal.director,
     },
     vatID: company.legal.vat.replace(/\s/g, ''),
     foundingDate: '2025-11-12',
@@ -211,6 +259,16 @@ function localBusiness() {
       },
     ],
     knowsLanguage: 'fr',
+    // Only emitted when real, published reviews exist (see `content/reviews.ts`).
+    ...(rating && {
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: rating.value,
+        reviewCount: rating.count,
+        bestRating: 5,
+        worstRating: 1,
+      },
+    }),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Prestations de serrurerie',
@@ -285,6 +343,19 @@ function faqPage(meta: PageMeta) {
   };
 }
 
+function article(meta: PageMeta) {
+  return {
+    '@type': 'Article',
+    headline: meta.label,
+    description: meta.description,
+    mainEntityOfPage: absoluteUrl(meta.path),
+    dateModified: meta.articleReviewed,
+    inLanguage: 'fr-FR',
+    author: { '@id': businessId },
+    publisher: { '@id': businessId },
+  };
+}
+
 export function buildJsonLd(meta: PageMeta) {
   if (meta.noindex) return null;
   const graph: object[] = [localBusiness()];
@@ -292,6 +363,7 @@ export function buildJsonLd(meta: PageMeta) {
   else graph.push(breadcrumb(meta));
   if (meta.faq?.length) graph.push(faqPage(meta));
   if (meta.areaServed) graph.push(localService(meta));
+  if (meta.articleReviewed) graph.push(article(meta));
   return { '@context': 'https://schema.org', '@graph': graph };
 }
 
@@ -359,6 +431,10 @@ export function renderLlmsTxt(): string {
     '## Villes',
     '',
     ...children('/zones-intervention'),
+    '',
+    '## Guides',
+    '',
+    ...guides.map((g) => `- [${g.question}](${absoluteUrl(guidePath(g.slug))}): ${g.answer}`),
     '',
     '## Marques',
     '',

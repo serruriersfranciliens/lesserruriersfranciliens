@@ -1,0 +1,39 @@
+---
+import { guides, guidePath } from '@/content/guides';
+import CtaBand from '@/components/CtaBand.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Section from '@/components/Section.astro';
+import Card from '@/components/ui/Card.astro';
+import CardContent from '@/components/ui/CardContent.astro';
+---
+
+<>
+  <PageHeader eyebrow="Guides" title="Questions de serrurerie : nos réponses">
+    Prix, certification A2P, blindage, clés perdues, copropriété : pour chaque question, une
+    réponse directe, développée et sourcée. Ces pages sont mises à jour quand la réglementation
+    ou nos tarifs changent.
+  </PageHeader>
+
+  <Section>
+    <ul data-reveal="stagger" class="grid gap-6 md:grid-cols-2">
+      {
+        guides.map((guide) => (
+          <li>
+            <Card class="h-full p-2 transition-colors hover:bg-cream">
+              <CardContent class="flex h-full flex-col">
+                <h2 class="mb-3 text-3xl">
+                  <a href={guidePath(guide.slug)} class="hover:text-brand-ink">
+                    {guide.question}
+                  </a>
+                </h2>
+                <p class="text-muted-foreground">{guide.answer}</p>
+              </CardContent>
+            </Card>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <CtaBand />
+</>

@@ -1,7 +1,13 @@
+import { cityBlocks, type CityBlock } from './city-blocks';
 import { cityFacts, type CityFacts } from './city-facts';
 import { cityTexts, type CityText } from './city-texts';
 
-export type City = CityFacts & CityText & { path: string };
+export type City = CityFacts &
+  CityText & {
+    path: string;
+    /** Extra local fact blocks; empty until the town is enriched (see `city-blocks.ts`). */
+    blocks: CityBlock[];
+  };
 
 export const departmentNames: Record<string, string> = {
   '75': 'Paris',
@@ -19,7 +25,7 @@ export const cityPath = (slug: string) => `/serrurier-${slug}`;
 export const cities: City[] = cityFacts.map((facts) => {
   const text = cityTexts[facts.slug];
   if (!text) throw new Error(`Missing local text for city "${facts.slug}" in city-texts.ts`);
-  return { ...facts, ...text, path: cityPath(facts.slug) };
+  return { ...facts, ...text, path: cityPath(facts.slug), blocks: cityBlocks[facts.slug] ?? [] };
 });
 
 const toRad = (deg: number) => (deg * Math.PI) / 180;
